@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Read it in my voice</title>
+<meta name="description" content="Record one sentence and hear any text read aloud in your voice. NeuTTS Mini 1, running on your own device.">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231b1e27'/><path d='M7 13v6M12 9v14M17 12v8M22 7v18' stroke='%23ffdf3d' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script>
+// Threads need two headers that GitHub Pages can't send: sw.js adds them, from the second load on. So load twice.
+if (!window.crossOriginIsolated && window.isSecureContext && 'serviceWorker' in navigator) {
+  const again = () => { if (!sessionStorage.getItem('reloaded')) { sessionStorage.setItem('reloaded', '1'); location.reload(); } };
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(again, () => {});
+} else sessionStorage.removeItem('reloaded');
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Read it in <mark>my voice</mark></h1>
+    <p>Record one sentence, then type anything and hear yourself say it. The model runs on this device, so your recording never leaves it.</p>
+  </header>
+
+  <p id="problem" class="notice" role="alert" hidden></p>
+
+  <section id="get" aria-labelledby="get-title">
+    <h2 id="get-title">Get the voice model</h2>
+    <p id="get-note">A one-time download of <span id="size">128 MB</span>. Use Wi-Fi if you can. You can record while it loads.</p>
+    <button id="download" class="primary">Download the model</button>
+    <div id="loading" hidden>
+      <progress id="bar" max="1" value="0" aria-labelledby="loaded"></progress>
+      <p id="loaded" class="figures"></p>
+    </div>
+  </section>
+
+  <section id="record" aria-labelledby="record-title">
+    <div class="row">
+      <h2 id="record-title">Record your voice</h2>
+      <select id="language" aria-label="Language you will speak"></select>
+    </div>
+    <p id="how">Somewhere quiet, read this aloud the way you normally talk:</p>
+    <blockquote id="script"></blockquote>
+    <canvas id="wave" height="64" aria-hidden="true"></canvas>
+    <div class="row">
+      <button id="mic" class="record"><i></i><span>Start recording</span></button>
+      <output id="clock" class="figures"></output>
+    </div>
+    <div class="links">
+      <button id="other" class="link">Different sentence</button>
+      <button id="own" class="link">Use my own words</button>
+      <button id="pick" class="link">Upload a recording</button>
+      <input id="upload" type="file" accept="audio/*" hidden>
+    </div>
+    <div id="words" hidden>
+      <label for="transcript">Every word said in the recording</label>
+      <textarea id="transcript" rows="3"></textarea>
+    </div>
+    <div id="take" hidden>
+      <audio id="review" controls></audio>
+      <label class="check"><input id="consent" type="checkbox"> <span>This is my voice, or I have the speaker's permission.</span></label>
+      <button id="train" class="primary" disabled>Train the voice</button>
+    </div>
+    <ol id="stages" hidden>
+      <li data-stage="wait">Wait for the model to finish loading</li>
+      <li data-stage="listen">Learn the voice from your recording</li>
+      <li data-stage="ready">Get ready to speak</li>
+    </ol>
+    <p id="trained" class="notice good" role="status" hidden></p>
+  </section>
+
+  <section id="speak" aria-labelledby="speak-title">
+    <h2 id="speak-title">Make it speak</h2>
+    <div class="fields">
+      <label>Voice <select id="voice"></select></label>
+      <label>Language <select id="speech-language"></select></label>
+    </div>
+    <label for="text">Text to read aloud</label>
+    <textarea id="text" rows="4" maxlength="1500"></textarea>
+    <div class="row">
+      <button id="say" class="primary" disabled>Read it aloud</button>
+      <a id="save" class="button" download="my-voice.wav" hidden>Save audio</a>
+    </div>
+    <p id="spoken" aria-live="off" hidden></p>
+    <p id="status" class="figures" role="status"></p>
+    <button id="forget" class="link" hidden>Delete my voice from this device</button>
+  </section>
+
+  <footer>
+    <p>Speech by <a href="https://huggingface.co/neuphonic/neutts-mini-1">NeuTTS Mini 1</a>, copyright Neuphonic Limited, under the <a href="licenses/NeuTTS-LICENSE.txt">NeuTTS Open License 1.1</a>. <a href="licenses/NOTICES.txt">Other notices</a>. This demo isn't made or endorsed by Neuphonic.</p>
+    <p>Speech made here is synthetic. Tell people when they are hearing a cloned voice.</p>
+  </footer>
+</main>
+</body>
+</html>

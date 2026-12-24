@@ -1,0 +1,90 @@
+{
+ "model": "neuphonic/neutts-mini-1",
+ "files": {
+  "backbone": {
+   "source": "neutts-backbone-q8_0.gguf",
+   "size": 54083840,
+   "sha256": "03385d49ed39ff33cb560cb996b4d687c2bd504d9f9cc4bc1e829ee6deb7c119",
+   "parts": [
+    {
+     "name": "backbone-03385d49-00.bin",
+     "size": 8388608
+    },
+    {
+     "name": "backbone-03385d49-01.bin",
+     "size": 8388608
+    },
+    {
+     "name": "backbone-03385d49-02.bin",
+     "size": 8388608
+    },
+    {
+     "name": "backbone-03385d49-03.bin",
+     "size": 8388608
+    },
+    {
+     "name": "backbone-03385d49-04.bin",
+     "size": 8388608
+    },
+    {
+     "name": "backbone-03385d49-05.bin",
+     "size": 8388608
+    },
+    {
+     "name": "backbone-03385d49-06.bin",
+     "size": 3752192
+    }
+   ]
+  },
+  "decoder": {
+   "source": "neutts-decoder-q8_0.gguf",
+   "size": 24452704,
+   "sha256": "3d08dd4dc9ba827b15aa14dc6e3f84bf5fee78d72f4e70ceb204090025bdc72d",
+   "parts": [
+    {
+     "name": "decoder-3d08dd4d-00.bin",
+     "size": 8388608
+    },
+    {
+     "name": "decoder-3d08dd4d-01.bin",
+     "size": 8388608
+    },
+    {
+     "name": "decoder-3d08dd4d-02.bin",
+     "size": 7675488
+    }
+   ]
+  },
+  "encoder": {
+   "source": "neutts-voice-encoder-q8_0.gguf",
+   "size": 49207712,
+   "sha256": "716fae94ff76eabd4dca162e6b07f37f4c8b020478bf67ee84dc0b7f9a7a4f08",
+   "parts": [
+    {
+     "name": "encoder-716fae94-00.bin",
+     "size": 8388608
+    },
+    {
+     "name": "encoder-716fae94-01.bin",
+     "size": 8388608
+    },
+    {
+     "name": "encoder-716fae94-02.bin",
+     "size": 8388608
+    },
+    {
+     "name": "encoder-716fae94-03.bin",
+     "size": 8388608
+    },
+    {
+     "name": "encoder-716fae94-04.bin",
+     "size": 8388608
+    },
+    {
+     "name": "encoder-716fae94-05.bin",
+     "size": 7264672
+    }
+   ]
+  }
+ }
+}

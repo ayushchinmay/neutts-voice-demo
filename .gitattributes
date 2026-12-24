@@ -1,0 +1,3 @@
+*.bin binary
+*.wasm binary
+*.mtv binary
