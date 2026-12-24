@@ -13,7 +13,7 @@
 // Threads need two headers that GitHub Pages can't send: sw.js adds them, from the second load on. So load twice.
 if (!window.crossOriginIsolated && window.isSecureContext && 'serviceWorker' in navigator) {
   const again = () => { if (!sessionStorage.getItem('reloaded')) { sessionStorage.setItem('reloaded', '1'); location.reload(); } };
-  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(again, () => {});
+  window.noThreads = navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(again, () => true);
 } else sessionStorage.removeItem('reloaded');
 </script>
 <script type="module" src="app.js"></script>

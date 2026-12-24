@@ -485,6 +485,7 @@ $('consent').checked = false;
 
 if (!window.crossOriginIsolated) {
   $('download').disabled = true;
-  if (!('serviceWorker' in navigator) || sessionStorage.getItem('reloaded'))
-    problem("This browser can't run the voice model. If you opened this link inside another app, open it in Safari or Chrome instead, and not in a private window.");
+  const cannotRun = () => problem("This browser can't run the voice model. If you opened this link inside another app, open it in Safari or Chrome instead, and not in a private window.");
+  if (!('serviceWorker' in navigator) || sessionStorage.getItem('reloaded')) cannotRun();
+  else window.noThreads?.then((refused) => refused && cannotRun());
 } else if (localStorage.getItem('downloaded')) getModel().catch(() => {});   // it is already on this device
